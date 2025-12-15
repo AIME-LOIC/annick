@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aunt Josiane - Level Up Unlocked! 🔑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.0/dist/confetti.browser.js"></script>
+    
+    <style>
+        /* ==================================== */
+        /* === CHILL & CASUAL CSS & VARIABLES === */
+        /* ==================================== */
+
+        :root {
+            /* Color System (Warm, inviting, celebratory) */
+            --color-primary: #ff7f50; /* Coral/Salmon - Warm and friendly */
+            --color-secondary: #ffd700; /* Gold - Bright and celebratory */
+            --color-background: #fdf6e3; /* Light Cream/Paper Background */
+            --color-modal-bg: #ffffff; /* Pure White Modal */
+            --color-text-dark: #333333; /* Soft Black Text */
+
+            /* Typography System */
+            --font-family-body: 'Quicksand', sans-serif;
+            --font-family-title: 'Pacifico', cursive; /* Script/Fun Title */
+            --font-size-base: 1.1rem;
+            --line-height-body: 1.6;
+            
+            /* Spacing System */
+            --spacing-large: 40px;
+            --spacing-medium: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family-body);
+            background-color: var(--color-background);
+            color: var(--color-text-dark);
+            line-height: var(--line-height-body);
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: overflow 0.3s ease;
+        }
+
+        /* --- Hero Section - Main View (Softer, less technical) --- */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 90vh; /* A bit taller for focus */
+            position: relative;
+            padding: var(--spacing-large);
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            /* Soft, confetti-like background pattern */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle, rgba(255, 127, 80, 0.1) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255, 215, 0, 0.1) 1px, transparent 1px);
+            background-size: 60px 60px; /* Larger, softer dots */
+            background-position: 0 0, 30px 30px;
+            opacity: 0.8;
+            animation: none; /* Removed the technical linear animation */
+        }
+
+        .hero-content {
+            z-index: 20;
+            max-width: 90%;
+        }
+
+        .hero-section h1 {
+            font-family: var(--font-family-title);
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 700;
+            color: var(--color-primary);
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 0 var(--color-secondary);
+            margin-bottom: var(--spacing-medium);
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .hero-section p {
+            font-size: clamp(1rem, 2.5vw, 1.8rem);
+            color: var(--color-text-dark);
+            font-weight: 700;
+            animation: fadeInUp 1.5s ease-out 0.8s forwards;
+            opacity: 0;
+        }
+
+        /* --- Profile Picture (Soft border, playful tilt) --- */
+        @keyframes subtleGlow {
+            0% { box-shadow: 0 0 15px var(--color-primary); }
+            50% { box-shadow: 0 0 25px var(--color-secondary); }
+            100% { box-shadow: 0 0 15px var(--color-primary); }
+        }
+
+        .profile-pic {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: var(--spacing-large);
+            border: 8px solid var(--color-secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: rotate(-3deg);
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        /* --- CTA Button (Soft, rounded, inviting) --- */
+        .message-section {
+            text-align: center;
+            padding: 0 var(--spacing-medium) var(--spacing-large);
+        }
+        
+        .cta-button {
+            background-color: var(--color-primary);
+            color: var(--color-background);
+            border: 3px solid var(--color-secondary);
+            padding: 18px 40px;
+            margin-top: var(--spacing-large);
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            text-transform: none;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 15px rgba(255, 127, 80, 0.4);
+            outline: none;
+            position: relative;
+        }
+
+        .cta-button:hover, .cta-button:focus {
+            background-color: var(--color-secondary);
+            color: var(--color-text-dark);
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .cta-text {
+            display: inline-block;
+            transition: none; 
+        }
+        
+        /* --- Gift Box (Fun, pulsing element) --- */
+        .gift-box {
+            position: fixed; /* Keep position fixed */
+            bottom: 30px;
+            right: 30px;
+            font-size: 3.5rem;
+            cursor: pointer;
+            background-color: var(--color-secondary);
+            color: white; /* Make emoji visible */
+            border-radius: 50%;
+            padding: 15px;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 30px var(--color-secondary);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            border: 4px solid var(--color-primary);
+        }
+
+        /* --- Modals (The crucial fix is here) --- */
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            padding-top: 50px;
+            
+            /* === FIX: Set the initial hidden state clearly and early === */
+            visibility: hidden; /* Ensures it's not even visible for layout issues */
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0s 0.3s; /* Delay visibility change when hiding */
+        }
+        
+        .modal.is-visible {
+            visibility: visible; /* Show the modal */
+            opacity: 1;
+            pointer-events: auto;
+            transition: opacity 0.3s ease; /* Remove delay when showing */
+        }
+        /* ============================================================= */
+
+        .modal-content {
+            background-color: var(--color-modal-bg); 
+            margin: 5% auto;
+            padding: var(--spacing-large);
+            border: 5px solid var(--color-primary);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(51, 51, 51, 0.5);
+            position: relative;
+            animation: modal-open 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        /* --- Letter Stylish Typography (Relaxed) --- */
+        .modal-content p {
+            margin-bottom: var(--spacing-medium);
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-body);
+            color: var(--color-text-dark); 
+            text-align: left;
+        }
+
+        .modal-content p:last-of-type {
+            text-align: right;
+            font-style: italic;
+            margin-top: 30px;
+        }
+
+        .modal-content h2 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-medium);
+            border-bottom: 3px solid var(--color-secondary);
+            padding-bottom: 15px;
+            font-family: var(--font-family-body);
+            text-transform: none;
+            font-weight: 700;
+        }
+
+        .congrats-text {
+            font-family: var(--font-family-body);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+        /* ===== Loading Screen ===== */
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+    animation: fadePulse 2s infinite;
+}
+
+.loader-content h1 {
+    font-size: 3rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.loader-content p {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+@keyframes fadePulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+
+        /* Responsive adjustments kept for function */
+        @media (max-width: 600px) {
+            .hero-section h1 { font-size: 3rem; }
+            .cta-button { font-size: 1.1rem; padding: 12px 20px; }
+            .modal-content { max-width: 90%; }
+        }
+    </style>
+</head>
+<body>
+<!-- Loading Screen -->
+<div id="loader">
+    <div class="loader-content">
+        <h1>Powered by <h1 style='color:lightgreen;'>1%</h1></h1>
+        <p>Preparing something special…</p>
+    </div>
+</div>
+
+
+    <header class="hero-section" id="hero-view">
+        <div class="hero-content">
+            <img src="aunt.jpeg" alt="Aunt Josiane, Graduate" class="profile-pic">
+            <h1>HEY JOSIANE!  CONGRATULATIONS.🥳</h1>
+            <p>Ready to see what's next? Your new adventure starts now! 🥳</p>
+        </div>
+    </header>
+
+    <main class="message-section">
+        <div class="message-container">
+            <button id="message-btn" class="cta-button">
+                <span class="cta-text">Read Your Congrats Note</span>
+            </button>
+        </div>
+    </main>
+
+    <div id="message-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <span class="close-btn" tabindex="0" aria-label="Close message">&times;</span>
+            <h2 id="modal-title">A Little Something Just For You</h2>
+            <div id="personal-message"></div>
+        </div>
+    </div>
+
+    <div id="gift-box" class="gift-box pulse-animation" title="Click for the real celebration!">
+        &#x1F389; 
+    </div>
+
+    <div id="congrats-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="congrats-title">
+        <div class="modal-content congrats-content">
+            <span class="close-btn final-close-btn" tabindex="0" aria-label="Close congratulation">&times;</span>
+            <div class="popup-text">
+                <h1 id="congrats-title">IT'S OFFICIAL! YOU DID IT!</h1>
+                <p>The <strong>Class of 2025</strong> is now officially running on <strong>Josiane</strong>.</p>
+                <div class="congrats-text">
+                    🎉 CONGRATULATIONS, JOSIANE! 🎉
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            
+            // --- 1. SPA State Management Object ---
+            const appState = {
+                messageModalVisible: false,
+                congratsModalVisible: false,
+            };
+
+            // --- 2. DOM Elements ---
+            const messageModal = document.getElementById('message-modal');
+            const messageBtn = document.getElementById('message-btn');
+            const congratsModal = document.getElementById('congrats-modal');
+            const giftBox = document.getElementById('gift-box');
+            
+            // --- 3. Casual Personal Message (Uses <strong>) ---
+            const auntJosianeMessage = `
+                <p>Dearest Aunt Josiane,</p>
+                <p>This isn't just a graduation; it's the <strong>biggest level-up of your life</strong>! You've dedicated <strong>4</strong> years to this monster achievement, and honestly, you crushed it. Your new qualifications are like getting a super-power upgrade.</p>
+                <p>Your <strong>drive</strong>, your <strong>resilience</strong>, and your sheer <strong>smarts</strong> were totally flawless under pressure. You absolutely mastered this entire journey and came out looking like the ultimate boss.</p>
+                <p>We are insanely proud of how much work you put in. This moment is a powerful reminder of how truly capable you are. Now, go enjoy the future—it's wide open, and we know you're going to rock it.</p>
+                <p>Huge congrats, Graduate! You earned this victory lap a hundred times over. We love you!</p>
+                <p>With all my love and admiration,<br> ANNICK</p>
+            `;
+            
+            document.getElementById('personal-message').innerHTML = auntJosianeMessage;
+
+            // --- 4. State Update and Rendering Functions ---
+            
+            function renderState() {
+                const isAnyModalVisible = appState.messageModalVisible || appState.congratsModalVisible;
+
+                // Toggling the 'is-visible' class based on state
+                messageModal.classList.toggle('is-visible', appState.messageModalVisible);
+                congratsModal.classList.toggle('is-visible', appState.congratsModalVisible);
+
+                // Control body scrolling
+                document.body.style.overflow = isAnyModalVisible ? 'hidden' : 'auto';
+            }
+            
+            const openModal = (modalName) => {
+                if (modalName === 'message') {
+                    appState.congratsModalVisible = false;
+                } else if (modalName === 'congrats') {
+                    appState.messageModalVisible = false;
+                }
+                appState[modalName + 'ModalVisible'] = true;
+                renderState();
+            };
+            
+            const closeModal = (modalName) => {
+                appState[modalName + 'ModalVisible'] = false;
+                renderState();
+            };
+
+            // --- 5. Event Handlers ---
+
+            messageBtn.addEventListener('click', () => openModal('message'));
+            messageModal.querySelector('.close-btn').addEventListener('click', () => closeModal('message'));
+            
+            giftBox.addEventListener('click', function() {
+                openModal('congrats');
+                triggerConfetti();
+            });
+            congratsModal.querySelector('.final-close-btn').addEventListener('click', () => closeModal('congrats'));
+
+            document.addEventListener('click', function(event) {
+                if (event.target === messageModal) {
+                    closeModal('message');
+                }
+                if (event.target === congratsModal) {
+                    closeModal('congrats');
+                }
+            });
+            
+            // --- 6. Confetti Implementation ---
+            function triggerConfetti() {
+                confetti({
+                    particleCount: 200,
+                    spread: 120,
+                    origin: { y: 0.6 },
+                    colors: ['#ff7f50', '#ffd700', '#ffffff', '#a8dadc']
+                });
+                
+                setTimeout(() => {
+                     confetti({
+                        particleCount: 100,
+                        spread: 150,
+                        origin: { y: 0.4 },
+                        colors: ['#ffd700', '#333333'] 
+                    });
+                }, 100);
+            }
+            
+            // Initial render call
+            renderState(); 
+        })();
+        // ===== Loading Logic (13 seconds) =====
+document.body.style.overflow = 'hidden';
+
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }, 13000); // 13 seconds
+});
+    </script>
+</body>
+</html>
